@@ -126,7 +126,7 @@ export default function Controller() {
     // facing
     const combatAction = blocking || R.charging || R.now - a.atkT < 0.45;
     if (!a.dead && rollT.current <= 0) {
-      if (combatAction) a.ry = angLerp(a.ry, (!opp.dead && opp.present && Math.hypot(opp.x - a.x, opp.z - a.z) < 14 && (blocking || R.charging)) ? Math.atan2(opp.x - a.x, opp.z - a.z) : R.yaw, Math.min(1, dt * 14));
+      if (combatAction) a.ry = angLerp(a.ry, (!opp.dead && opp.present && Math.hypot(opp.x - a.x, opp.z - a.z) < 14) ? Math.atan2(opp.x - a.x, opp.z - a.z) : R.yaw, Math.min(1, dt * 14));
       else if (wl > 0.1 && !slip) a.ry = angLerp(a.ry, Math.atan2(R.vel.x, R.vel.z), Math.min(1, dt * 12));
     }
     a.anim = a.rolling ? 'roll' : !a.grounded ? 'jump' : slip && hs > 1 ? 'slip' : hs > 8.5 ? 'run' : hs > 0.6 ? 'walk' : 'idle';
